@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Text to Speech Converter</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-gray-50 text-gray-800 min-h-screen flex items-center justify-center p-4 font-sans">
+
+    <div class="w-full max-w-2xl bg-white rounded-2xl shadow-xl overflow-hidden border border-gray-100">
+        
+        <!-- Header -->
+        <div class="bg-gradient-to-r from-blue-600 to-indigo-700 p-6 text-white">
+            <div class="flex items-center gap-3">
+                <i class="fa-solid fa-wave-square text-2xl"></i>
+                <h1 class="text-2xl font-bold tracking-tight">TTS Converter</h1>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="p-8 space-y-6">
+            
+            <!-- Status Indicator -->
+            <div id="statusContainer" class="hidden p-3 bg-yellow-50 border border-yellow-100 rounded-lg flex items-center gap-2 text-sm text-yellow-700">
+                <i class="fa-solid fa-circle-info"></i>
+                <span id="statusText">Ready</span>
+            </div>
+
+            <!-- Input Area -->
+            <div class="space-y-2">
+                <label for="textInput" class="block text-sm font-medium text-gray-700 uppercase tracking-wide">
+                    Enter Text
+                </label>
+                <div class="relative">
+                    <textarea 
+                        id="textInput" 
+                        rows="5" 
+                        class="w-full p-4 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-all resize-none text-lg text-gray-700 placeholder-gray-400 bg-gray-50 focus:bg-white"
+                        placeholder="Type something amazing here..."></textarea>
+                    <div class="absolute bottom-3 right-3 text-xs text-gray-400" id="charCount">0 chars</div>
+                </div>
+            </div>
+
+            <!-- Controls -->
+            <div class="flex flex-col sm:flex-row gap-4 items-center justify-between pt-2">
+                <!-- Clear Button -->
+                <button onclick="clearText()" class="text-gray-400 hover:text-red-500 text-sm font-medium transition-colors flex items-center gap-2">
+                    <i class="fa-solid fa-trash-can"></i> Clear
+                </button>
+
+                <!-- Generate Button -->
+                <button 
+                    id="generateBtn"
+                    onclick="generateAudio()" 
+                    class="w-full sm:w-auto bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-8 rounded-full shadow-lg transform transition hover:-translate-y-0.5 focus:ring-4 focus:ring-blue-200 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2">
+                    <span id="btnText">Generate Speech</span>
+                    <div id="btnLoader" class="loader hidden"></div>
+                </button>
+            </div>
+
+            <!-- Audio Player Section (Hidden by default) -->
+            <div id="playerContainer" class="hidden mt-8 pt-6 border-t border-gray-100 animate-fade-in">
+                <div class="flex flex-col items-center space-y-4">
+                    <h3 class="text-sm font-medium text-gray-500 uppercase">Result</h3>
+                    
+                    <audio id="audioPlayer" controls class="w-full rounded-lg shadow-sm bg-gray-100">
+                        Your browser does not support the audio element.
+                    </audio>
+
+                    <div class="flex gap-3">
+                        <a id="downloadLink" href="#" download="speech.mp3" class="text-sm text-blue-600 hover:text-blue-800 font-medium hover:underline">
+                            <i class="fa-solid fa-download mr-1"></i> Download MP3
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Error Message -->
+            <div id="errorContainer" class="hidden mt-4 p-4 bg-red-50 border border-red-200 rounded-lg text-red-600 text-sm flex items-start gap-2">
+                <i class="fa-solid fa-triangle-exclamation mt-0.5"></i>
+                <div>
+                    <p class="font-bold">Error</p>
+                    <p id="errorText">Something went wrong.</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
